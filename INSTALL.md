@@ -39,6 +39,17 @@ python -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple frida psutil w
 copy config.example.json config.json
 ```
 
+## 2.5 先跑 mock 自检（不接触真实 OMS，建议）
+
+装好依赖后，先用本地 mock 考试页确认自动答题链路正常，不需要 OMS 账号，也不会调用真实考试接口：
+
+1. 双击 `mock-exam\run_mock_test.bat`；
+2. 脚本会自动启动 mock 服务（`http://127.0.0.1:18010`）、带调试端口的 Edge/Chrome 和 `auto_exam.py`，最后打印校验结果；
+3. 看到 `[verify] 得分：8 / 8` 和 `[mock] 结果：全部正确，自动答题链路通过。` 即通过；
+4. 其他场景：`run_mock_test.bat multi` / `autosave` / `autoopt` / `ratelimit` / `wrong`。
+
+详见 `mock-exam\README.md`。
+
 ## 3. 初始化配置
 
 1. 双击 `open_config.bat`（等价于用记事本打开 `config.json`）。

@@ -16,6 +16,17 @@
 
 > 本仓库不包含 OMS 考试客户端本身，也不包含任何官方题库或标准答案。
 
+## 首次使用（按这个顺序）
+
+1. **下载解压**：从 [Releases](https://github.com/PuSheng0203/oms-exam-toolkit/releases/latest) 下载 `oms-bypass-release.zip`，解压到任意目录。
+2. **确认环境**：Windows 10/11 x64、Python 3.12 x64（安装时勾选 `Add python.exe to PATH`）、Edge 或 Chrome。详见下文「环境要求与必需软件」。
+3. **初始化**：双击 `setup.bat`，自动安装依赖并生成 `python_exe.txt`、`config.json`。详见下文「安装步骤」。
+4. **先跑 mock 自检**（不登录 OMS、不接触真实考试）：双击 `mock-exam\run_mock_test.bat`。看到 `[verify] 得分：8 / 8` 和 `[mock] 结果：全部正确，自动答题链路通过。`，即说明依赖、API 调用、题目提取、点击、保存、下一题、交卷都正常。详见下文「本地 mock 考试页（不接触真实 OMS）」。
+5. **配置模型 API**：双击 `open_config.bat` 填 `api_key`、`model`，再双击 `test_ai.bat`，看到 `AI OK: OK`。详见下文「API 配置说明」。
+6. **真实 OMS**：关闭正在运行的 OMSClient → 双击 `oms_start_all.bat`（UAC 点“是”）→ 扫码登录进入考试页 → 自动答题；日志看 `logs\auto_exam.log`，最后交卷手动点。详见下文「快速开始」。
+
+> 只想验证脚本是否跑通，做到第 4 步即可；第 5、6 步才需要 OMS 账号和 API Key。
+
 ## 功能特性
 
 - **监控事件过滤**：Frida Hook 改写 `ClientReportRequest`，支持 `--drop` 自定义丢弃的 AlertType；`--keep-screenshots` 可保留截图事件。
