@@ -1,0 +1,14 @@
+{
+  "port": 9333,
+  "prefer_url": "pta-oms.pintia.cn",
+  "min_question_len": 10,
+  "interval": 2,
+  "api_base": "https://api.deepseek.com/v1",
+  "api_key": "YOUR_API_KEY",
+  "model": "deepseek-chat",
+  "system_prompt": "你是严谨的考试答题助手。请根据题目和选项判断正确答案，只输出 JSON。",
+  "temperature": 0.1,
+  "timeout": 60,
+  "show_overlay": false,
+  "double_check": false
+}

@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# 本地配置与敏感信息
+config.json
+config.ark.json
+*.key
+.env
+
+# 运行产物
+logs/
+watch/
+*.log
+*.dmp
+python_exe.txt
+omslauncher.exe
+
+# 测试/调试产物
+dump_test/
+dump/
+multi_test*.py
+e2e_test.py
+autoswitch_test*.py
+debug_click*.py
+test_auto_exam.py
+test_cdp_flow.py
+mock_ai.py
+test_config.json
+ark_models.txt
+oms_hook.loaded.js
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
