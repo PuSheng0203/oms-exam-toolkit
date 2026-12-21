@@ -26,8 +26,8 @@ autoswitch_test*.py
 debug_click*.py
 test_auto_exam.py
 test_cdp_flow.py
-mock_ai.py
-test_config.json
+/mock_ai.py
+/test_config.json
 ark_models.txt
 oms_hook.loaded.js
 

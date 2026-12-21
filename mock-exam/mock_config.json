@@ -1,0 +1,14 @@
+{
+  "port": 9333,
+  "prefer_url": "127.0.0.1:18010",
+  "min_question_len": 10,
+  "interval": 1,
+  "api_base": "http://127.0.0.1:18010/v1",
+  "api_key": "mock-key",
+  "model": "mock-answer",
+  "system_prompt": "你是 mock 答题器，只输出 JSON。",
+  "temperature": 0.1,
+  "timeout": 15,
+  "show_overlay": false,
+  "double_check": false
+}

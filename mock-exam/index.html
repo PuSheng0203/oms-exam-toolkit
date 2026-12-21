@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMS Mock Exam · 本地模拟考试页</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --line: #dfe4ec;
+    --text: #1c2430;
+    --muted: #6b7686;
+    --brand: #2f6fed;
+    --ok: #1f8a4c;
+    --warn: #b45309;
+    --bad: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.7 "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  }
+  .page { max-width: 860px; margin: 0 auto; padding: 20px 16px 64px; }
+  header.top {
+    display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  }
+  header.top h1 { font-size: 19px; margin: 0; letter-spacing: .5px; }
+  header.top .sub { color: var(--muted); font-size: 12px; }
+  .badge-mock {
+    display: inline-block; padding: 1px 8px; border-radius: 999px;
+    background: #fff3cd; color: #8a5a00; font-size: 12px; border: 1px solid #f0d999;
+  }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin: 14px 0; padding: 10px 12px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(20, 30, 50, .05);
+  }
+  .toolbar .status { flex: 1 1 260px; color: var(--muted); font-size: 12.5px; }
+  .toolbar label.switch { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); cursor: pointer; }
+  .toolbar input[type=checkbox] { width: 15px; height: 15px; margin: 0; accent-color: var(--brand); }
+
+  button {
+    font: inherit; cursor: pointer; border-radius: 8px; padding: 7px 16px;
+    border: 1px solid var(--line); background: #fff; color: var(--text);
+    transition: background .15s, border-color .15s, opacity .15s;
+  }
+  button:hover:not(:disabled) { background: #f2f5fb; border-color: #c8d2e4; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  button.primary:hover:not(:disabled) { background: #1f5fd6; border-color: #1f5fd6; }
+  button.danger { border-color: #e7c3be; color: var(--bad); }
+  .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
+
+  .banner {
+    margin: 0 0 14px; padding: 10px 14px; border-radius: 8px;
+    background: #fff4e5; border: 1px solid #f3cf9a; color: var(--warn); font-size: 13px;
+  }
+
+  .question {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px 20px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(20, 30, 50, .04);
+  }
+  .q-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .q-no { font-weight: 700; color: var(--brand); }
+  .q-type { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
+  .q-score { font-size: 12px; color: var(--muted); margin-left: auto; }
+  .q-stem { font-size: 15px; line-height: 1.75; margin-bottom: 14px; white-space: pre-wrap; }
+
+  .q-options { display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px;
+    background: #fbfcfe; cursor: pointer; user-select: none;
+  }
+  .option:hover { border-color: #b9c8e6; background: #f5f8ff; }
+  .option input[type=radio], .option input[type=checkbox] {
+    width: 16px; height: 16px; margin: 3px 0 0; flex: none; accent-color: var(--brand);
+  }
+  .opt-key {
+    flex: none; min-width: 22px; text-align: center; font-weight: 700;
+    color: var(--brand); background: #eaf0fd; border-radius: 6px; padding: 0 6px; line-height: 1.7;
+  }
+  .opt-text { flex: 1 1 auto; }
+  .option:has(input:checked) { border-color: var(--brand); background: #eef4ff; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px);
+    padding: 9px 18px; border-radius: 999px; font-size: 13px;
+    background: #1f2937; color: #fff; opacity: 0; pointer-events: none;
+    transition: opacity .18s, transform .18s; z-index: 20; max-width: 86vw;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.ok { background: var(--ok); }
+  .toast.warn { background: var(--warn); }
+
+  .result {
+    margin-top: 20px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px 20px;
+  }
+  .result-head { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+  .result-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .result-list li { display: flex; gap: 10px; align-items: baseline; font-size: 13px; padding: 6px 8px; border-radius: 6px; }
+  .result-list li.ok { background: #f0faf3; }
+  .result-list li.bad { background: #fdf1ef; }
+  .r-no { flex: none; color: var(--muted); min-width: 56px; }
+  .r-mark { flex: none; font-weight: 700; }
+  li.ok .r-mark { color: var(--ok); }
+  li.bad .r-mark { color: var(--bad); }
+  .r-ans { color: var(--text); }
+
+  .error {
+    background: #fdf1ef; border: 1px solid #efc6c0; color: var(--bad);
+    padding: 14px 16px; border-radius: 10px;
+  }
+  code { background: #eef1f6; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>OMS Mock Exam</h1>
+    <span class="badge-mock">本地模拟页 · 非真实考试</span>
+    <span class="sub">DOM 结构与真实 OMS 考试页保持一致，仅用于验证自动答题脚本</span>
+  </header>
+
+  <div class="toolbar">
+    <span class="status" id="status">加载中…</span>
+    <label class="switch" for="autoSwitch">
+      <input type="checkbox" id="autoSwitch">
+      自动切题
+    </label>
+    <button id="btnReset" type="button">重置</button>
+  </div>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <main id="exam"></main>
+
+  <div class="actions">
+    <button id="btnPrev" type="button">上一题</button>
+    <button id="btnSave" type="button" class="primary">保存</button>
+    <button id="btnNext" type="button">下一题</button>
+    <button id="btnSubmit" type="button" class="danger" disabled>交卷</button>
+  </div>
+
+  <section class="result" id="result" hidden></section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

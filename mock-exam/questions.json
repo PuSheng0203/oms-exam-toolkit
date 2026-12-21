@@ -1,0 +1,112 @@
+{
+  "title": "OMS Mock Exam · 固定虚构题库",
+  "note": "全部题目为虚构示例，仅用于本地验证自动答题脚本的页面交互链路。",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "score": 2,
+      "stem": "在电子表格中，若单元格 A1 的值为 10、A2 的值为 20，函数 =SUM(A1:A2) 的返回结果是？",
+      "options": [
+        { "key": "A", "text": "10" },
+        { "key": "B", "text": "20" },
+        { "key": "C", "text": "30" },
+        { "key": "D", "text": "40" }
+      ],
+      "answer": ["C"],
+      "explanation": "SUM 对 A1:A2 求和，10 + 20 = 30。"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "score": 2,
+      "stem": "下列关于 HTTP 状态码的说法，哪一项是正确的？",
+      "options": [
+        { "key": "A", "text": "200 表示请求的资源不存在" },
+        { "key": "B", "text": "301 表示永久重定向" },
+        { "key": "C", "text": "404 表示服务器内部错误" },
+        { "key": "D", "text": "500 表示请求成功" }
+      ],
+      "answer": ["B"],
+      "explanation": "301 Moved Permanently 表示永久重定向；404 是未找到，500 是服务器内部错误。"
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "score": 3,
+      "stem": "下列哪些属于常见的版本控制操作？（多选）",
+      "options": [
+        { "key": "A", "text": "commit" },
+        { "key": "B", "text": "push" },
+        { "key": "C", "text": "pull" },
+        { "key": "D", "text": "compile" }
+      ],
+      "answer": ["A", "B", "C"],
+      "explanation": "commit、push、pull 都是版本控制操作；compile 是编译。"
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "score": 3,
+      "stem": "以下哪些是 Python 的内置数据类型？（多选）",
+      "options": [
+        { "key": "A", "text": "list" },
+        { "key": "B", "text": "dict" },
+        { "key": "C", "text": "tuple" },
+        { "key": "D", "text": "json" }
+      ],
+      "answer": ["A", "B", "C"],
+      "explanation": "list、dict、tuple 是内置类型；json 是标准库模块。"
+    },
+    {
+      "id": "q5",
+      "type": "judge_truefalse",
+      "score": 1,
+      "stem": "TCP 是面向连接的可靠传输协议。",
+      "options": [
+        { "key": "TRUE", "text": "正确" },
+        { "key": "FALSE", "text": "错误" }
+      ],
+      "answer": ["TRUE"],
+      "explanation": "TCP 通过握手建立连接，并提供确认与重传机制。"
+    },
+    {
+      "id": "q6",
+      "type": "judge_tf",
+      "score": 1,
+      "stem": "在 Windows 中，Ctrl+C 组合键通常用于复制选中的内容。",
+      "options": [
+        { "key": "T", "text": "正确" },
+        { "key": "F", "text": "错误" }
+      ],
+      "answer": ["T"],
+      "explanation": "Ctrl+C 是通用的复制快捷键。"
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "score": 2,
+      "stem": "某商品原价 200 元，先涨价 10%，再降价 10%，现价是多少元？",
+      "options": [
+        { "key": "A", "text": "198 元" },
+        { "key": "B", "text": "200 元" },
+        { "key": "C", "text": "202 元" },
+        { "key": "D", "text": "180 元" }
+      ],
+      "answer": ["A"],
+      "explanation": "200 × 1.1 × 0.9 = 198。"
+    },
+    {
+      "id": "q8",
+      "type": "judge_truefalse",
+      "score": 1,
+      "stem": "HTML 中的 img 标签必须成对出现，即需要单独的结束标签。",
+      "options": [
+        { "key": "TRUE", "text": "正确" },
+        { "key": "FALSE", "text": "错误" }
+      ],
+      "answer": ["FALSE"],
+      "explanation": "img 是空元素（void element），没有结束标签。"
+    }
+  ]
+}

@@ -60,7 +60,16 @@ oms-bypass-release/
 ├── inject_stealth.py          # 自动注入 stealth.js
 ├── watch_dump.py              # 页面快照抓取
 ├── probe.js                   # CDP dump 的页面探测脚本
-└── test_ai.py                 # API 配置验证脚本
+├── test_ai.py                 # API 配置验证脚本
+└── mock-exam/                 # 本地 mock 考试页（可选自检，不连接真实 OMS）
+    ├── index.html             # 模拟题目页（与真实 OMS 相同的 DOM 结构）
+    ├── app.js                 # 题目渲染、保存、下一题、自动切题、限速模拟
+    ├── questions.json         # 8 道虚构固定题库
+    ├── mock_ai.py             # 静态页 + 固定答案 OpenAI 兼容 API
+    ├── mock_config.json       # 指向 mock 服务的 auto_exam 配置
+    ├── verify_result.py       # 通过 CDP 读取页面状态与得分
+    ├── run_mock_test.bat      # 一键自检：服务 + 浏览器 + 自动答题 + 校验
+    └── README.md
 ```
 
 ## 环境要求与必需软件
@@ -110,6 +119,66 @@ copy config.example.json config.json
 
 > 默认不自动交卷；最后交卷仍需手动点击。
 
+## 本地 mock 考试页（不接触真实 OMS）
+
+没有 OMS 账号，或不想在真实考试环境里调试时，可以先用 `mock-exam/` 自检自动答题链路。
+它只在本机启动一个模拟考试页和一个返回固定答案的 mock 服务，**不登录 OMS、不调用任何真实考试接口**。
+
+### 一键自检
+
+双击 `mock-exam\run_mock_test.bat`。脚本会依次：
+
+1. 启动 `mock_ai.py`（`http://127.0.0.1:18010`），同时提供考试页和 `/v1/chat/completions`；
+2. 用 Edge/Chrome 打开 `index.html`，带 `--remote-debugging-port=9333` 和独立用户目录；
+3. 运行 `auto_exam.py --config mock_config.json --next --submit --max-questions 8`；
+4. 运行 `verify_result.py` 读取页面得分，并打印每道题的作答与标准答案。
+
+看到 `得分：8 / 8` 和 `全部正确，自动答题链路通过`，即说明 Python 依赖、API 调用、DOM 提取、点击、保存、下一题、交卷都正常。
+
+### 可选场景
+
+`run_mock_test.bat [场景]`：
+
+| 场景 | 页面参数 | 验证点 |
+| --- | --- | --- |
+| 默认 | 无 | 单题单页、手动保存 + 下一题 |
+| `multi` | `?layout=multi` | 一页多题（每页 4 题） |
+| `autosave` | `?autoswitch=save` | 保存后页面自动切题，脚本不再点下一题 |
+| `autoopt` | `?autoswitch=option` | 点选选项后页面自动切题，脚本能识别切题 |
+| `ratelimit` | `?ratelimit=1` | 首次保存触发“您访问得太快”，脚本等待 10 秒后恢复 |
+| `wrong` | mock 用 `--mode wrong` 启动 | 故意答错，验证判分与 `verify_result.py` 退出码 |
+
+也可以手动运行：
+
+```bat
+cd mock-exam
+python mock_ai.py --port 18010
+:: 另开一个窗口
+"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --remote-debugging-port=9333 --user-data-dir="%TEMP%\oms-mock-profile" "http://127.0.0.1:18010/index.html"
+python ..\auto_exam.py --config mock_config.json --next --submit --max-questions 8
+python verify_result.py --port 9333 --prefer 127.0.0.1:18010
+```
+
+### 页面参数
+
+| 参数 | 取值 | 说明 |
+| --- | --- | --- |
+| `layout` | `single` / `multi` | 单题单页 / 一页多题 |
+| `perpage` | 数字，默认 4 | `multi` 模式每页题数 |
+| `autoswitch` | `off` / `save` / `option` | 关闭 / 保存后切题 / 选完选项后切题 |
+| `ratelimit` | `1` | 首次保存返回“您访问得太快”，8 秒后可再次保存 |
+| `repeatguard` | `0` | 关闭“不可提交与上次提交完全一样的答案”保护（默认开启） |
+
+页面右上角的“自动切题”开关可在 `off` 与 `save` 之间切换；“重置”按钮重新加载当前页面。
+
+### 能验证 / 不能验证
+
+能验证：`extract.js` 对单选题、多选题、判断题（`T/F` 与 `TRUE/FALSE`）的提取；点击选项、保存、下一题、自动切题识别、一页多题、限速等待、重复提交保护；`auto_exam.py` 的完整循环与日志输出；API 配置与 JSON 解析。
+
+不能验证：OMSClient 扫码登录、账号权限、服务端提交与判分；真实考试页面的版本差异和 DOM 变化；监考端状态、摄像头与屏幕共享；AI 答案本身的正确性。
+
+> mock 页面与真实 OMS 使用同一套 `data-e2e="problemAnswerOptions"` 和 `input-radio-option-<题号>-<选项>` 结构，但题目、分值和判分逻辑都是虚构的。
+
 ## API 配置说明
 
 完整字段表见 [API_CONFIG.md](API_CONFIG.md)。核心配置在 `config.json`：
@@ -130,6 +199,9 @@ copy config.example.json config.json
 - **不要把 `config.json` 提交到仓库**；`.gitignore` 已忽略它。`config.example.json` 只有占位符。
 
 ## 常见问题
+
+**Q: 没有 OMS 账号，能先验证脚本是否正常吗？**
+A: 可以。运行 `mock-exam\run_mock_test.bat`，用本地 mock 考试页和固定答案服务自检，不接触真实 OMS，详见“本地 mock 考试页”。
 
 **Q: 双击 `oms_start_all.bat` 后提示找不到 OMSClient？**
 A: 用 `--exe "完整路径\OMSClient.exe"` 指定，或设置环境变量 `OMS_CLIENT_EXE`。脚本会先读取 `OMS_CLIENT_EXE`，再查注册表和常见安装目录。

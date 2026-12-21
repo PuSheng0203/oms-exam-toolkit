@@ -228,6 +228,8 @@ def main():
     ap.add_argument("--next", action="store_true", help="作答后自动点击下一题")
     ap.add_argument("--submit", action="store_true", help="出现提交按钮时自动点击（谨慎）")
     ap.add_argument("--interval", type=float, default=None)
+    ap.add_argument("--max-questions", type=int, default=0,
+                    help="答完 N 道不同题目后退出（0 表示不限制），便于 mock 自检")
     args = ap.parse_args()
 
     cfg = json.load(open(args.config, encoding="utf-8"))
@@ -243,6 +245,9 @@ def main():
 
     try:
         while True:
+            if args.max_questions and len(answered) >= args.max_questions:
+                print("已达到 --max-questions=%d，退出" % args.max_questions, flush=True)
+                break
             try:
                 data = cdp.evaluate("(" + extract_js + ")()")
             except Exception as e:
