@@ -41,7 +41,8 @@ oms-bypass-release/
 ├── SECURITY.md
 ├── GITHUB_RELEASE_CHECKLIST.md
 ├── .gitignore
-├── setup.bat                  # 便携初始化：装依赖、生成 omslauncher.exe、生成 config.json
+├── setup.bat                  # 初始化入口（调用 setup.py）
+├── setup.py                   # 安装依赖、生成 omslauncher.exe、生成 config.json
 ├── oms_start_all.bat          # 一键启动：绕过 + stealth + 抓取 + 自动答题
 ├── oms_bypass_only.bat        # 只启动绕过，不自动答题
 ├── open_config.bat            # 打开 config.json
@@ -77,8 +78,8 @@ oms-bypass-release/
 
 1. 解压本目录到任意路径。
 2. 双击 `setup.bat`：
-   - 检查 `python` 是否可用；
-   - 安装 `frida psutil websocket-client`；
+   - 检查是否为 Python 3.12；
+   - 由独立的 `setup.py` 安装 `frida`、`psutil`、`websocket-client`；
    - 在 Python 目录生成 `omslauncher.exe`，并把路径写入 `python_exe.txt`；
    - 把 `config.example.json` 复制成 `config.json`。
 3. 双击 `open_config.bat`，在 `config.json` 里填写自己的 `api_key` 和 `model`。

@@ -13,9 +13,9 @@
 setup.bat
 ```
 
-`setup.bat` 会：
-1. 检查 `python`；
-2. 执行 `pip install -i https://pypi.tuna.tsinghua.edu.cn/simple frida psutil websocket-client`；
+`setup.bat` 会调用独立的 `setup.py`，避免批处理里的复杂括号/引号解析问题。初始化脚本会：
+1. 检查当前解释器为 Python 3.12；
+2. 执行 `python -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple frida psutil websocket-client`；
 3. 把 Python 可执行文件复制为 `omslauncher.exe`（避免 `python.exe` 被进程黑名单命中），路径写入 `python_exe.txt`；
 4. 用 `config.example.json` 生成 `config.json`（如果不存在）。
 
