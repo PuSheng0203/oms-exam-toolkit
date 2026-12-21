@@ -1,11 +1,24 @@
 # 安装与使用说明
 
-## 1. 依赖安装
+## 1. 先下载安装必需软件
 
-- Windows 10/11 x64
-- Python 3.12（安装时勾选 `Add python.exe to PATH`）
-- OMS 考试客户端（本仓库不包含，需自行安装）
-- Python 依赖：`frida`、`psutil`、`websocket-client`
+请先从官方来源安装以下软件。发布包不包含 Python 安装器或 OMS 客户端：
+
+1. **Python 3.12 x64**：打开 [Python 官方 Windows 下载页](https://www.python.org/downloads/windows/)，选择 Python 3.12.x 64-bit 安装器。安装第一页勾选 `Add python.exe to PATH`，再完成安装。
+2. **OMS 考试客户端 v2.1.3**：打开 [OMS 官方客户端下载页](https://oms.pintia.cn/download-oms-client)，下载并安装 Windows 客户端。
+3. 准备自己有权使用的 LLM API Key，或确认本机 OpenAI 兼容 API 服务可用。
+
+安装完 Python 后，打开新的 PowerShell 窗口运行：
+
+```powershell
+python --version
+```
+
+应显示 `Python 3.12.x`。如果提示找不到 `python`，重新运行 Python 安装器并选择 Modify，启用 `Add Python to environment variables`，然后重新打开 PowerShell。
+
+## 2. 依赖安装
+
+Python 依赖 `frida`、`psutil`、`websocket-client` 由下方的 `setup.bat` 自动安装。
 
 ### 自动安装
 
@@ -26,7 +39,7 @@ python -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple frida psutil w
 copy config.example.json config.json
 ```
 
-## 2. 初始化配置
+## 3. 初始化配置
 
 1. 双击 `open_config.bat`（等价于用记事本打开 `config.json`）。
 2. 填写 `api_key` 和 `model`，`api_base` 要与服务商匹配：

@@ -63,14 +63,16 @@ oms-bypass-release/
 └── test_ai.py                 # API 配置验证脚本
 ```
 
-## 环境要求
+## 环境要求与必需软件
 
-- Windows 10/11 x64
-- Python 3.12（安装时勾选 `Add python.exe to PATH`）
-- 已安装 **OMS 考试客户端 v2.1.3**（本仓库不包含）
-- 管理员权限：`oms_bypass.py` 会自动请求 UAC；OMSClient 需要管理员权限配置 Windows 网络限制
-- 可访问 LLM API 的网络（或本地 OpenAI 兼容服务）
-- Python 依赖：`frida`、`psutil`、`websocket-client`（`setup.bat` 会自动安装）
+使用前需要用户自行下载并安装以下软件；本仓库不打包第三方安装程序或 OMS 客户端：
+
+1. **Windows 10/11 x64**。
+2. **Python 3.12 x64**：从 [Python 官方 Windows 下载页](https://www.python.org/downloads/windows/) 下载并安装。安装界面勾选 `Add python.exe to PATH`。初始化脚本要求 Python 3.12；其他版本会提示退出。
+3. **OMS 考试客户端 v2.1.3**：从 [OMS 官方客户端下载页](https://oms.pintia.cn/download-oms-client) 下载并安装。启动工具时如果自动找不到 `OMSClient.exe`，可以用 `--exe "OMSClient.exe 的完整路径"` 指定，或设置环境变量 `OMS_CLIENT_EXE`。
+4. **模型 API**：准备自己有权使用的 DeepSeek 或火山方舟 API Key；也可使用兼容 OpenAI API 的本地服务。配置方法见 [API_CONFIG.md](API_CONFIG.md)。
+
+首次运行 `setup.bat` 后，它会用 pip 安装 Python 依赖 `frida`、`psutil`、`websocket-client`。启动 OMS 时需要管理员权限配置 Windows 网络限制，UAC 弹窗请点“是”。
 
 ## 安装步骤
 
